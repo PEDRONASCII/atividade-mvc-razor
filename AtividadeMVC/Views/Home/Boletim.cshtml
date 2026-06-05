@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Boletim de Notas";
+}
+
+<h2>Boletim de Notas</h2>
+
+<table border="1" style="border-collapse: collapse; width: 60%;">
+    <tr>
+        <th>Disciplina</th>
+        <th>Nota</th>
+        <th>Status</th>
+        <th>Conceito</th>
+    </tr>
+
+    @for (int i = 0; i < ViewBag.Disciplinas.Count; i++)
+    {
+        double nota = ViewBag.Notas[i];
+        string conceito = nota >= 9 ? "A" : nota >= 7 ? "B" : nota >= 5 ? "C" : "D";
+
+        <tr>
+            <td>@ViewBag.Disciplinas[i]</td>
+            <td>@nota</td>
+            <td>
+                @if (nota >= 5)
+                {
+                    <span style="color: green;">Aprovado</span>
+                }
+                else
+                {
+                    <span style="color: red;">Reprovado</span>
+                }
+            </td>
+            <td>@conceito</td>
+        </tr>
+    }
+
+    @{
+        double soma = 0;
+        for (int i = 0; i < ViewBag.Notas.Count; i++)
+        {
+            soma += ViewBag.Notas[i];
+        }
+        double media = soma / ViewBag.Notas.Count;
+    }
+    <tr>
+        <td colspan="3"><strong>Média Geral</strong></td>
+        <td><strong>@media.ToString("F1")</strong></td>
+    </tr>
+</table>

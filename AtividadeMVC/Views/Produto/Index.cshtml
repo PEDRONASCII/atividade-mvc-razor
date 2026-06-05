@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Catálogo de Produtos";
+}
+
+<h2>Catálogo de Produtos</h2>
+
+<table border="1" style="border-collapse: collapse; width: 60%;">
+    <tr>
+        <th>#</th>
+        <th>Nome</th>
+        <th>Preço</th>
+    </tr>
+
+    @for (int i = 0; i < ViewBag.Produtos.Count; i++)
+    {
+        double preco = ViewBag.Precos[i];
+
+        <tr>
+            <td>@(i + 1)</td>
+            @if (preco < 100)
+            {
+                <td style="color: green;">@ViewBag.Produtos[i]</td>
+                <td style="color: green;">R$ @preco.ToString("F2")</td>
+            }
+            else
+            {
+                <td>@ViewBag.Produtos[i]</td>
+                <td>R$ @preco.ToString("F2")</td>
+            }
+        </tr>
+    }
+
+    <tr>
+        <td colspan="3"><strong>Total: @ViewBag.Produtos.Count produtos</strong></td>
+    </tr>
+</table>
